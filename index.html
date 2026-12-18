@@ -1,8 +1,153 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Becoming Me — Personal Journal</title><link rel="stylesheet" href="style.css"></head><body class="locked"><div id="authPanel" class="auth-panel"><form id="authForm" class="card"><div class="brand">Becoming Me.</div><p class="muted">KANTAPETE / PRIVATE JOURNAL</p><h2>เข้าสู่ระบบไดอารี่</h2><label for="email">อีเมล</label><input id="email" type="email" autocomplete="username" required><label for="password">รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" required minlength="8"><button id="login" class="primary" type="submit">เข้าสู่ระบบ</button><p id="authStatus" role="status">กำลังตรวจสอบการเชื่อมต่อ…</p></form></div><aside><div class="brand">Becoming Me.</div><div class="sub">KANTAPETE / JOURNAL</div><nav id="nav"><button data-page="home">⌂ &nbsp; หน้าหลัก</button><button data-page="write">✎ &nbsp; เขียนบันทึก</button><button data-page="history">▤ &nbsp; บันทึกทั้งหมด</button><button data-page="calendar">▦ &nbsp; ปฏิทิน</button><button data-page="reflection">◉ &nbsp; ทบทวนตัวเอง</button><button data-page="settings">⚙ &nbsp; ตั้งค่าและสำรอง</button></nav><div class="footer">YOUR LIFE, YOUR STORY.<br>ข้อมูลจัดเก็บบนเบราว์เซอร์นี้</div></aside><main><div class="top"><div><small id="today"></small><h1 id="heading">Hello, Kantapete.</h1></div><button class="primary" id="newTop">＋ เขียนใหม่</button></div><div id="notice" role="status"></div>
-<section id="home"><div class="banner"><h2>วันนี้เป็นอย่างไรบ้าง?</h2><p>พื้นที่เล็ก ๆ สำหรับเรื่องราวที่มีความหมายกับคุณ</p><button style="margin-top:14px" id="start">เริ่มเขียนบันทึกวันนี้ →</button></div><div class="stats"><div class="card stat"><small>บันทึกทั้งหมด</small><strong id="total">0</strong>รายการ</div><div class="card stat"><small>เดือนนี้</small><strong id="monthTotal">0</strong>รายการ</div><div class="card stat"><small>ความสุขเฉลี่ย</small><strong id="average">—</strong>จาก 10</div></div><div class="card"><div class="row"><h2>บันทึกล่าสุด</h2><button data-go="history">ดูทั้งหมด</button></div><div id="recent"></div></div><p class="quote">Every day is a page of my story.</p></section>
-<section id="write" class="hidden"><div class="card"><div class="row"><h2 id="editorHeading">บันทึกใหม่</h2><span id="draftStatus" class="muted"></span></div><div class="grid"><div><label for="date">วันที่</label><input type="date" id="date"></div><div><label for="category">หมวดหมู่</label><select id="category"></select></div></div><label for="title">หัวข้อบันทึก</label><input id="title" placeholder="ตั้งชื่อเรื่องราวของวันนี้..."><label>อารมณ์ของวันนี้ (ไม่บังคับ)</label><div class="moods" id="moods"></div><label for="score">คะแนนความสุข <span id="scoreLabel">—</span></label><select id="score"><option value="">ไม่ระบุ</option></select><label for="content">เรื่องราวของฉัน</label><textarea id="content" placeholder="วันนี้เกิดอะไรขึ้น รู้สึกอย่างไร หรืออยากจดจำอะไร..."></textarea><details><summary>คำถามช่วยทบทวนตัวเอง (ไม่บังคับ)</summary><label for="learn">สิ่งที่ได้เรียนรู้</label><textarea id="learn" style="min-height:85px"></textarea><label for="tomorrow">สิ่งที่อยากทำต่อไป</label><textarea id="tomorrow" style="min-height:85px"></textarea></details><div class="actions" style="margin-top:20px"><button class="primary" id="save">บันทึกเรื่องราว</button><button id="cancel">กลับหน้าหลัก</button><button class="danger hidden" id="delete">ลบบันทึก</button></div></div></section>
-<section id="history" class="hidden"><div class="card"><div class="grid"><input id="search" placeholder="ค้นหาหัวข้อหรือข้อความ..."><select id="filter"><option value="">ทุกหมวดหมู่</option></select></div><div id="entries"></div></div></section>
-<section id="calendar" class="hidden"><div class="card"><div class="row"><button id="prev">←</button><h2 id="calTitle"></h2><button id="next">→</button></div><div class="calendar" id="cal" style="margin-top:18px"></div><p class="muted" style="margin-top:12px">วันที่มีกรอบสีทองคือวันที่มีบันทึก คลิกวันที่เพื่อดูหรือเขียนเพิ่ม</p></div><div class="card" id="dayPanel"></div></section>
-<section id="reflection" class="hidden"><div class="card"><div class="row"><h2>ภาพรวมรายเดือน</h2><input type="month" id="reflectMonth" style="width:auto"></div><div id="reflectionStats" style="margin-top:18px"></div></div><div class="card"><h2>ทบทวนเดือนของฉัน</h2><p class="muted">บันทึกคำตอบไว้ในหมวดทบทวนชีวิต</p><button class="primary" style="margin-top:12px" id="reflectWrite">เขียนสรุปประจำเดือน</button></div></section>
-<section id="settings" class="hidden"><div class="card"><h2>บัญชีและการซิงก์</h2><p id="account"></p><button id="sync">รีเฟรชข้อมูลจากคลาวด์</button> <button id="logout">ออกจากระบบ</button></div><div class="card"><h2>การแสดงผล</h2><p class="muted">ปรับธีมให้เหมาะกับการเขียน</p><button id="theme" style="margin-top:10px">สลับธีมสว่าง / มืด</button></div><div class="card"><h2>สำรองและกู้คืนข้อมูล</h2><p>ส่งออกบันทึกเป็น JSON เพื่อเก็บไว้หรือย้ายเครื่อง และนำเข้าจากไฟล์สำรองได้</p><div class="actions" style="margin-top:14px"><button class="primary" id="backup">ดาวน์โหลดไฟล์สำรอง</button><button id="restore">นำเข้าไฟล์สำรอง</button><button id="exportText">ส่งออกข้อความ TXT</button><input type="file" accept=".json,application/json" id="file" class="hidden"></div></div><div class="card"><h2>ความเป็นส่วนตัว</h2><p>เว็บนี้ไม่ส่งข้อมูลไปยังอินเทอร์เน็ต แต่ข้อมูลในเบราว์เซอร์และไฟล์สำรองไม่ได้เข้ารหัส ผู้ที่เข้าถึงเครื่องหรือโปรไฟล์เบราว์เซอร์ของคุณอาจอ่านได้ ควรล็อกเครื่องและเก็บไฟล์สำรองในที่ปลอดภัย การล้างข้อมูลเบราว์เซอร์หรือย้ายไฟล์ HTML อาจทำให้ไม่พบบันทึกเดิม</p></div></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Becoming Me — Personal Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#24354B">
+</head>
+
+<body class="locked">
+    <div id="authPanel" class="auth-panel">
+        <form id="authForm" class="card">
+            <div class="brand">Becoming Me.</div>
+            <p class="muted">KANTAPETE / PRIVATE JOURNAL</p>
+            <h2>เข้าสู่ระบบไดอารี่</h2><label for="email">อีเมล</label><input id="email" type="email"
+                autocomplete="username" required><label for="password">รหัสผ่าน</label><input id="password"
+                type="password" autocomplete="current-password" required minlength="8"><button id="login"
+                class="primary" type="submit">เข้าสู่ระบบ</button>
+            <p id="authStatus" role="status">กำลังตรวจสอบการเชื่อมต่อ…</p>
+        </form>
+    </div>
+    <aside>
+        <div class="brand">Becoming Me.</div>
+        <div class="sub">KANTAPETE / JOURNAL</div>
+        <nav id="nav"><button data-page="home">⌂ &nbsp; หน้าหลัก</button><button data-page="write">✎ &nbsp;
+                เขียนบันทึก</button><button data-page="history">▤ &nbsp; บันทึกทั้งหมด</button><button
+                data-page="calendar">▦ &nbsp; ปฏิทิน</button><button data-page="reflection">◉ &nbsp;
+                ทบทวนตัวเอง</button><button data-page="settings">⚙ &nbsp; ตั้งค่าและสำรอง</button></nav>
+        <div class="footer">YOUR LIFE, YOUR STORY.<br>ข้อมูลจัดเก็บบนเบราว์เซอร์นี้</div>
+    </aside>
+    <main>
+        <div class="top">
+            <div><small id="today"></small>
+                <h1 id="heading">Hello, Kantapete.</h1>
+            </div><button class="primary" id="newTop">＋ เขียนใหม่</button>
+        </div>
+        <div id="notice" role="status"></div>
+        <section id="home">
+            <div class="banner">
+                <h2>วันนี้เป็นอย่างไรบ้าง?</h2>
+                <p>พื้นที่เล็ก ๆ สำหรับเรื่องราวที่มีความหมายกับคุณ</p><button style="margin-top:14px"
+                    id="start">เริ่มเขียนบันทึกวันนี้ →</button>
+            </div>
+            <div class="stats">
+                <div class="card stat"><small>บันทึกทั้งหมด</small><strong id="total">0</strong>รายการ</div>
+                <div class="card stat"><small>เดือนนี้</small><strong id="monthTotal">0</strong>รายการ</div>
+                <div class="card stat"><small>ความสุขเฉลี่ย</small><strong id="average">—</strong>จาก 10</div>
+            </div>
+            <div class="card">
+                <div class="row">
+                    <h2>บันทึกล่าสุด</h2><button data-go="history">ดูทั้งหมด</button>
+                </div>
+                <div id="recent"></div>
+            </div>
+            <p class="quote">Every day is a page of my story.</p>
+        </section>
+        <section id="write" class="hidden">
+            <div class="card">
+                <div class="row">
+                    <h2 id="editorHeading">บันทึกใหม่</h2><span id="draftStatus" class="muted"></span>
+                </div>
+                <div class="grid">
+                    <div><label for="date">วันที่</label><input type="date" id="date"></div>
+                    <div><label for="category">หมวดหมู่</label><select id="category"></select></div>
+                </div><label for="title">หัวข้อบันทึก</label><input id="title"
+                    placeholder="ตั้งชื่อเรื่องราวของวันนี้..."><label>อารมณ์ของวันนี้ (ไม่บังคับ)</label>
+                <div class="moods" id="moods"></div><label for="score">คะแนนความสุข <span
+                        id="scoreLabel">—</span></label><select id="score">
+                    <option value="">ไม่ระบุ</option>
+                </select><label for="content">เรื่องราวของฉัน</label><textarea id="content"
+                    placeholder="วันนี้เกิดอะไรขึ้น รู้สึกอย่างไร หรืออยากจดจำอะไร..."></textarea>
+                <details>
+                    <summary>คำถามช่วยทบทวนตัวเอง (ไม่บังคับ)</summary><label
+                        for="learn">สิ่งที่ได้เรียนรู้</label><textarea id="learn"
+                        style="min-height:85px"></textarea><label for="tomorrow">สิ่งที่อยากทำต่อไป</label><textarea
+                        id="tomorrow" style="min-height:85px"></textarea>
+                </details>
+                <div class="actions" style="margin-top:20px"><button class="primary"
+                        id="save">บันทึกเรื่องราว</button><button id="cancel">กลับหน้าหลัก</button><button
+                        class="danger hidden" id="delete">ลบบันทึก</button></div>
+            </div>
+        </section>
+        <section id="history" class="hidden">
+            <div class="card">
+                <div class="grid"><input id="search" placeholder="ค้นหาหัวข้อหรือข้อความ..."><select id="filter">
+                        <option value="">ทุกหมวดหมู่</option>
+                    </select></div>
+                <div id="entries"></div>
+            </div>
+        </section>
+        <section id="calendar" class="hidden">
+            <div class="card">
+                <div class="row"><button id="prev">←</button>
+                    <h2 id="calTitle"></h2><button id="next">→</button>
+                </div>
+                <div class="calendar" id="cal" style="margin-top:18px"></div>
+                <p class="muted" style="margin-top:12px">วันที่มีกรอบสีทองคือวันที่มีบันทึก
+                    คลิกวันที่เพื่อดูหรือเขียนเพิ่ม</p>
+            </div>
+            <div class="card" id="dayPanel"></div>
+        </section>
+        <section id="reflection" class="hidden">
+            <div class="card">
+                <div class="row">
+                    <h2>ภาพรวมรายเดือน</h2><input type="month" id="reflectMonth" style="width:auto">
+                </div>
+                <div id="reflectionStats" style="margin-top:18px"></div>
+            </div>
+            <div class="card">
+                <h2>ทบทวนเดือนของฉัน</h2>
+                <p class="muted">บันทึกคำตอบไว้ในหมวดทบทวนชีวิต</p><button class="primary" style="margin-top:12px"
+                    id="reflectWrite">เขียนสรุปประจำเดือน</button>
+            </div>
+        </section>
+        <section id="settings" class="hidden">
+            <div class="card">
+                <h2>บัญชีและการซิงก์</h2>
+                <p id="account"></p><button id="sync">รีเฟรชข้อมูลจากคลาวด์</button> <button
+                    id="logout">ออกจากระบบ</button>
+            </div>
+            <div class="card">
+                <h2>การแสดงผล</h2>
+                <p class="muted">ปรับธีมให้เหมาะกับการเขียน</p><button id="theme" style="margin-top:10px">สลับธีมสว่าง /
+                    มืด</button>
+            </div>
+            <div class="card">
+                <h2>สำรองและกู้คืนข้อมูล</h2>
+                <p>ส่งออกบันทึกเป็น JSON เพื่อเก็บไว้หรือย้ายเครื่อง และนำเข้าจากไฟล์สำรองได้</p>
+                <div class="actions" style="margin-top:14px"><button class="primary"
+                        id="backup">ดาวน์โหลดไฟล์สำรอง</button><button id="restore">นำเข้าไฟล์สำรอง</button><button
+                        id="exportText">ส่งออกข้อความ TXT</button><input type="file" accept=".json,application/json"
+                        id="file" class="hidden"></div>
+            </div>
+            <div class="card">
+                <h2>ความเป็นส่วนตัว</h2>
+                <p>เว็บนี้ไม่ส่งข้อมูลไปยังอินเทอร์เน็ต แต่ข้อมูลในเบราว์เซอร์และไฟล์สำรองไม่ได้เข้ารหัส
+                    ผู้ที่เข้าถึงเครื่องหรือโปรไฟล์เบราว์เซอร์ของคุณอาจอ่านได้
+                    ควรล็อกเครื่องและเก็บไฟล์สำรองในที่ปลอดภัย การล้างข้อมูลเบราว์เซอร์หรือย้ายไฟล์ HTML
+                    อาจทำให้ไม่พบบันทึกเดิม</p>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
