@@ -504,3 +504,13 @@ input[type="time"]::-webkit-date-and-time-value {
         appearance: none !important;
     }
 }
+
+/* V4 finance */
+#finance input,#finance select,#finance .grid>* {min-width:0;max-width:100%;box-sizing:border-box}
+.finance-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.finance-stats>div {background:var(--bg);padding:12px;border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.finance-stats strong {display:block;font-size:clamp(18px,3vw,26px)}
+#finIncome,.fin-positive {color:#39845e} #finExpense,.fin-negative {color:#bc6257}
+.finance-item {padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.finance-item .actions {margin-top:8px} #finBreakdown .bar {margin-bottom:10px}
+@media(max-width:740px){.finance-stats{grid-template-columns:minmax(0,1fr)} #finance .date-grid{grid-template-columns:minmax(0,1fr)!important}}
