@@ -6,3 +6,21 @@
 
 @media(min-width:741px){.date-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .date-grid input{min-width:0}
+
+
+/* Fix iPhone date and time input overflow */
+input[type="date"],
+input[type="time"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+    text-align: center;
+}
