@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Becoming Me — Personal Journal</title>
-    <link rel="stylesheet" href="style.css?v=4.1">
+    <link rel="stylesheet" href="style.css?v=4.3">
 
     <link rel="icon" type="image/png" href="./favicon.png?v=4.2">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=4.2">
@@ -87,11 +87,12 @@
                         style="min-height:85px"></textarea><label for="tomorrow">สิ่งที่อยากทำต่อไป</label><textarea
                         id="tomorrow" style="min-height:85px"></textarea>
                 </details>
-                <div class="actions" style="margin-top:20px"><button class="primary"
+                <div class="photo-panel"><label for="photoPick">ภาพความทรงจำ (สูงสุด 3 รูป)</label><input id="photoPick" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>JPG, PNG, WebP ไม่เกิน 5 MB ต่อไฟล์ · บีบอัดก่อนอัปโหลด</small><div id="photoPreview" class="photo-grid"></div></div><p id="editReasonView" class="muted"></p><div class="actions" style="margin-top:20px"><button class="primary"
                         id="save">บันทึกเรื่องราว</button><button id="cancel">กลับหน้าหลัก</button><button
                         class="danger hidden" id="delete">ลบบันทึก</button></div>
             </div>
         </section>
+        <section id="reader" class="hidden"><div id="readCard" class="card"></div></section>
         <section id="history" class="hidden">
             <div class="card">
                 <div class="grid"><input id="search" placeholder="ค้นหาหัวข้อหรือข้อความ..."><select id="filter">
@@ -197,7 +198,7 @@
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=4.3"></script>
 </body>
 
 </html>

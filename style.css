@@ -535,3 +535,6 @@ input[type="time"]::-webkit-date-and-time-value {
         text-align: center;
     }
 }
+
+/* V4.3 memories */
+.photo-panel,.revision{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:10px;min-width:0}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:zoom-in}.photo-cell{min-width:0}.photo-cell button{width:100%;padding:5px}.memory-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.photo-dialog{max-width:95vw;max-height:95vh;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px}.photo-dialog img{display:block;max-width:85vw;max-height:75vh;object-fit:contain}.photo-dialog::backdrop{background:#000a}#readCard h3{margin-top:16px}#photoPick{max-width:100%;min-width:0} @media(max-width:740px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-cell button{font-size:12px}}
