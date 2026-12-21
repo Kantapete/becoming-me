@@ -8,19 +8,21 @@
 .date-grid input{min-width:0}
 
 
-/* Fix iPhone date and time input overflow */
+/* V3.2 - Fix iPhone date and time overflow */
 input[type="date"],
 input[type="time"] {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
     -webkit-appearance: none;
     appearance: none;
 }
 
 input[type="date"]::-webkit-date-and-time-value,
 input[type="time"]::-webkit-date-and-time-value {
+    min-width: 0;
     text-align: center;
 }
