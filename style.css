@@ -3,3 +3,6 @@
 
 /* Account screen and responsive touch controls */
 .auth-panel{min-height:100dvh;display:grid;place-items:center;padding:20px}.auth-panel[hidden]{display:none}.auth-panel form{width:min(100%,420px);padding:28px}.auth-panel button{margin-top:20px;width:100%}.locked aside,.locked main{display:none!important}.auth-panel .brand{color:var(--ink)}@media(max-width:700px){input,select,textarea{font-size:16px}button{min-height:44px}.row{flex-wrap:wrap}main{min-width:0}#cal button{padding:4px;min-height:40px}#authPanel{padding:14px}}
+
+@media(min-width:741px){.date-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.date-grid input{min-width:0}
