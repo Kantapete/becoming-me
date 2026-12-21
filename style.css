@@ -514,3 +514,24 @@ input[type="time"]::-webkit-date-and-time-value {
 .finance-item {padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .finance-item .actions {margin-top:8px} #finBreakdown .bar {margin-bottom:10px}
 @media(max-width:740px){.finance-stats{grid-template-columns:minmax(0,1fr)} #finance .date-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* V4.1 - Fix mobile month input */
+@media screen and (max-width: 740px) {
+    input[type="month"] {
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding-inline: 12px !important;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+    }
+
+    input[type="month"]::-webkit-date-and-time-value {
+        min-width: 0;
+        text-align: center;
+    }
+}

@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Becoming Me — Personal Journal</title>
+    <link rel="stylesheet" href="style.css?v=4.1">
 
-    <link rel="stylesheet" href="style.css?v=4">
 
 </head>
 
@@ -28,7 +28,8 @@
         <nav id="nav"><button data-page="home">⌂ &nbsp; หน้าหลัก</button><button data-page="write">✎ &nbsp;
                 เขียนบันทึก</button><button data-page="history">▤ &nbsp; บันทึกทั้งหมด</button><button
                 data-page="calendar">▦ &nbsp; ปฏิทิน</button><button data-page="reflection">◉ &nbsp;
-                ทบทวนตัวเอง</button><button data-page="finance">฿ &nbsp; การเงิน</button><button data-page="settings">⚙ &nbsp; ตั้งค่าและสำรอง</button></nav>
+                ทบทวนตัวเอง</button><button data-page="finance">฿ &nbsp; การเงิน</button><button data-page="settings">⚙
+                &nbsp; ตั้งค่าและสำรอง</button></nav>
         <div class="footer">YOUR LIFE, YOUR STORY.<br>ข้อมูลจัดเก็บบนคลาวด์ Supabase</div>
     </aside>
     <main>
@@ -118,10 +119,51 @@
             </div>
         </section>
         <section id="finance" class="hidden">
-<div class="card"><h2>ภาพรวมการเงิน</h2><label for="finMonth">เดือน</label><input type="month" id="finMonth"><div class="finance-stats"><div>รายรับ<strong id="finIncome">—</strong></div><div>รายจ่าย<strong id="finExpense">—</strong></div><div>รายรับหักรายจ่าย<strong id="finNet">—</strong></div></div><div id="finBreakdown"></div></div>
-<div class="card"><h2 id="finTitle">บันทึกรายการใหม่</h2><form id="finForm"><div class="grid date-grid"><div><label for="finDate">วันที่</label><input required type="date" id="finDate"></div><div><label for="finTime">เวลา (ประเทศไทย)</label><input required type="time" id="finTime"></div><div><label for="finType">ประเภท</label><select id="finType"><option value="expense">รายจ่าย</option><option value="income">รายรับ</option></select></div></div><label for="finAmount">จำนวนเงิน (บาท)</label><input id="finAmount" type="number" inputmode="decimal" min="0.01" max="999999999.99" step="0.01" required><label for="finCategory">หมวดหมู่</label><input id="finCategory" list="finCategories" required maxlength="100"><datalist id="finCategories"></datalist><label for="finMethod">ช่องทาง</label><select id="finMethod"><option>เงินสด</option><option>โอนเงิน</option><option>บัตรเครดิต</option><option>บัตรเดบิต</option><option>อื่น ๆ</option></select><label for="finNote">รายละเอียด</label><input id="finNote" maxlength="500"><div class="actions" style="margin-top:16px"><button class="primary" id="finSave">บันทึกรายการ</button><button type="button" id="finCancel">ล้างฟอร์ม</button></div></form></div>
-<div class="card"><h2>รายการประจำเดือน</h2><p id="finStatus" role="status"></p><div class="actions"><button id="finRefresh">รีเฟรช</button><button id="finCsv">ส่งออก CSV เดือนนี้</button><button id="finBackup">สำรอง JSON ทั้งหมด</button></div><div id="finList"></div></div></section>
-<section id="settings" class="hidden">
+            <div class="card">
+                <h2>ภาพรวมการเงิน</h2><label for="finMonth">เดือน</label><input type="month" id="finMonth">
+                <div class="finance-stats">
+                    <div>รายรับ<strong id="finIncome">—</strong></div>
+                    <div>รายจ่าย<strong id="finExpense">—</strong></div>
+                    <div>รายรับหักรายจ่าย<strong id="finNet">—</strong></div>
+                </div>
+                <div id="finBreakdown"></div>
+            </div>
+            <div class="card">
+                <h2 id="finTitle">บันทึกรายการใหม่</h2>
+                <form id="finForm">
+                    <div class="grid date-grid">
+                        <div><label for="finDate">วันที่</label><input required type="date" id="finDate"></div>
+                        <div><label for="finTime">เวลา (ประเทศไทย)</label><input required type="time" id="finTime">
+                        </div>
+                        <div><label for="finType">ประเภท</label><select id="finType">
+                                <option value="expense">รายจ่าย</option>
+                                <option value="income">รายรับ</option>
+                            </select></div>
+                    </div><label for="finAmount">จำนวนเงิน (บาท)</label><input id="finAmount" type="number"
+                        inputmode="decimal" min="0.01" max="999999999.99" step="0.01" required><label
+                        for="finCategory">หมวดหมู่</label><input id="finCategory" list="finCategories" required
+                        maxlength="100"><datalist id="finCategories"></datalist><label
+                        for="finMethod">ช่องทาง</label><select id="finMethod">
+                        <option>เงินสด</option>
+                        <option>โอนเงิน</option>
+                        <option>บัตรเครดิต</option>
+                        <option>บัตรเดบิต</option>
+                        <option>อื่น ๆ</option>
+                    </select><label for="finNote">รายละเอียด</label><input id="finNote" maxlength="500">
+                    <div class="actions" style="margin-top:16px"><button class="primary"
+                            id="finSave">บันทึกรายการ</button><button type="button" id="finCancel">ล้างฟอร์ม</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h2>รายการประจำเดือน</h2>
+                <p id="finStatus" role="status"></p>
+                <div class="actions"><button id="finRefresh">รีเฟรช</button><button id="finCsv">ส่งออก CSV
+                        เดือนนี้</button><button id="finBackup">สำรอง JSON ทั้งหมด</button></div>
+                <div id="finList"></div>
+            </div>
+        </section>
+        <section id="settings" class="hidden">
             <div class="card">
                 <h2>บัญชีและการซิงก์</h2>
                 <p id="account"></p><button id="sync">รีเฟรชข้อมูลจากคลาวด์</button> <button
